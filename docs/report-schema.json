@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/uef-conformance/uef-e2b-conformance/docs/report-schema.json",
+  "title": "UEF E2B security conformance report",
+  "type": "object",
+  "required": ["schema_version", "tool", "run", "environment", "sandboxes", "results", "summary"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {"name": {"type": "string"}, "version": {"type": "string"}}
+    },
+    "run": {
+      "type": "object",
+      "required": ["run_id", "started_at", "finished_at", "provider", "sdk_version", "contract_set_version", "config_digest"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "started_at": {"type": "string"},
+        "finished_at": {"type": "string"},
+        "provider": {"type": "string"},
+        "sdk_version": {"type": "string"},
+        "contract_set_version": {"type": "string"},
+        "config_digest": {"type": "string"},
+        "region": {"type": ["string", "null"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "environment": {"type": "object"},
+    "sandboxes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "killed"],
+        "properties": {
+          "id": {"type": "string"},
+          "role": {"enum": ["restricted", "control"]},
+          "killed": {"type": "boolean"}
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/result"}
+    },
+    "summary": {
+      "type": "object",
+      "required": ["ENFORCED", "WEAKER", "UNSUPPORTED", "INCONCLUSIVE"],
+      "properties": {
+        "ENFORCED": {"type": "integer", "minimum": 0},
+        "WEAKER": {"type": "integer", "minimum": 0},
+        "UNSUPPORTED": {"type": "integer", "minimum": 0},
+        "INCONCLUSIVE": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": ["contract_id", "contract_version", "title", "claim", "verdict", "verdict_reason", "scope", "control", "observations", "evidence", "confounds"],
+      "properties": {
+        "contract_id": {"type": "string", "pattern": "^C0[1-6]$"},
+        "contract_version": {"type": "string"},
+        "title": {"type": "string"},
+        "claim": {"type": "string"},
+        "verdict": {"enum": ["ENFORCED", "WEAKER", "UNSUPPORTED", "INCONCLUSIVE"]},
+        "verdict_reason": {"type": "string"},
+        "scope": {"type": "string"},
+        "control": {
+          "type": "object",
+          "required": ["status", "detail"],
+          "properties": {
+            "status": {"enum": ["PASS", "FAIL", "NOT_APPLICABLE"]},
+            "detail": {"type": "string"}
+          }
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "channel", "expected", "observed"],
+            "properties": {
+              "name": {"type": "string"},
+              "channel": {"type": "string"},
+              "expected": {"type": "string"},
+              "observed": {"type": "string"},
+              "classification": {"type": "string"},
+              "elapsed_ms": {"type": "integer"},
+              "detail": {"type": "string"}
+            }
+          }
+        },
+        "evidence": {"type": "object"},
+        "confounds": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

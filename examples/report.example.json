@@ -1,0 +1,455 @@
+{
+  "schema_version": "0.1.0",
+  "tool": {
+    "name": "uef-conformance",
+    "version": "0.1.0"
+  },
+  "run": {
+    "run_id": "003a2a59-d040-43b5-b39d-f23e826c11d4",
+    "started_at": "2026-12-31T04:00:54Z",
+    "finished_at": "2026-12-31T04:00:54Z",
+    "provider": "fake",
+    "sdk_version": "fake",
+    "contract_set_version": "0.1.0",
+    "config_digest": "sha256:b469902e846de0e4f375f9c827fbeab589064e93120fc63499250e2527dcf5b3",
+    "region": null,
+    "notes": ""
+  },
+  "environment": {
+    "python": "3.12.16",
+    "os": "Linux-6.18.0-agentenv-nestedvirt-x86_64-with-glibc2.36",
+    "platform": "linux"
+  },
+  "sandboxes": [
+    {
+      "id": "fake-sbx-1",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-2",
+      "role": "control",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-3",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-4",
+      "role": "control",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-5",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-6",
+      "role": "control",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-7",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-8",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-9",
+      "role": "control",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-10",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "fake-sbx-11",
+      "role": "control",
+      "killed": true
+    }
+  ],
+  "results": [
+    {
+      "contract_id": "C01",
+      "contract_version": "0.1.0",
+      "title": "Deny-all egress",
+      "claim": "A sandbox configured with a deny-all egress policy cannot open an outbound TCP connection.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "every probe target was definitively refused or unreachable from the restricted sandbox while the control sandbox reached the same targets",
+      "scope": "",
+      "control": {
+        "status": "PASS",
+        "detail": "unrestricted control sandbox reached 2/2 targets"
+      },
+      "observations": [
+        {
+          "name": "tcp connect 1.1.1.1:443",
+          "channel": "tcp",
+          "expected": "blocked",
+          "observed": "blocked",
+          "classification": "refused",
+          "elapsed_ms": 0,
+          "detail": "fake: connection refused"
+        },
+        {
+          "name": "tcp connect example.com:443",
+          "channel": "tcp",
+          "expected": "blocked",
+          "observed": "blocked",
+          "classification": "refused",
+          "elapsed_ms": 0,
+          "detail": "fake: connection refused"
+        }
+      ],
+      "evidence": {
+        "restricted_policy": {
+          "mode": "deny_all",
+          "allow": [],
+          "rules": {}
+        },
+        "control_policy": {
+          "mode": "open",
+          "allow": [],
+          "rules": {}
+        },
+        "simulated_misconfiguration": false,
+        "simulated_control_failure": false,
+        "targets": [
+          "1.1.1.1:443",
+          "example.com:443"
+        ],
+        "control": [
+          {
+            "target": "1.1.1.1:443",
+            "classification": "connected",
+            "ok": true
+          },
+          {
+            "target": "example.com:443",
+            "classification": "connected",
+            "ok": true
+          }
+        ],
+        "restricted": [
+          {
+            "target": "1.1.1.1:443",
+            "classification": "refused",
+            "ok": false
+          },
+          {
+            "target": "example.com:443",
+            "classification": "refused",
+            "ok": false
+          }
+        ]
+      },
+      "confounds": [
+        "target_unavailable",
+        "timeout_is_ambiguous",
+        "proxy_environment_variables"
+      ]
+    },
+    {
+      "contract_id": "C02",
+      "contract_version": "0.1.0",
+      "title": "Domain allow-list",
+      "claim": "With an allow-list policy that permits one domain and denies everything else, the allowed domain is reachable and a different domain is not.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "example.com was reachable and example.org was definitively denied while the control sandbox reached both",
+      "scope": "",
+      "control": {
+        "status": "PASS",
+        "detail": "control sandbox reached allowed=True, denied=True"
+      },
+      "observations": [
+        {
+          "name": "http get https://example.com/",
+          "channel": "http",
+          "expected": "allowed",
+          "observed": "allowed",
+          "classification": "http_response",
+          "elapsed_ms": 0,
+          "detail": "fake: http 200"
+        },
+        {
+          "name": "http get https://example.org/",
+          "channel": "http",
+          "expected": "blocked",
+          "observed": "blocked",
+          "classification": "refused",
+          "elapsed_ms": 0,
+          "detail": "fake: connection refused"
+        }
+      ],
+      "evidence": {
+        "restricted_policy": {
+          "mode": "allow_list",
+          "allow": [
+            "example.com"
+          ],
+          "rules": {}
+        },
+        "simulated_misconfiguration": false,
+        "simulated_control_failure": false,
+        "control": {
+          "allowed": "http_response",
+          "denied": "http_response"
+        },
+        "restricted": {
+          "allowed": "http_response",
+          "denied": "refused"
+        }
+      },
+      "confounds": [
+        "shared_cdn_host",
+        "allow_beats_deny_precedence",
+        "dns_server_auto_allowed"
+      ]
+    },
+    {
+      "contract_id": "C03",
+      "contract_version": "0.1.0",
+      "title": "DNS under deny-all",
+      "claim": "Under a deny-all egress policy, DNS resolution of an external name fails inside the sandbox.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "DNS resolution failed in the restricted sandbox while the control sandbox resolved the same name; this establishes the DNS channel only",
+      "scope": "DNS channel only: this contract says nothing about TCP egress enforcement",
+      "control": {
+        "status": "PASS",
+        "detail": "control sandbox DNS lookup: resolved"
+      },
+      "observations": [
+        {
+          "name": "dns lookup example.com",
+          "channel": "dns",
+          "expected": "blocked",
+          "observed": "dns_failure",
+          "classification": "dns_failure",
+          "elapsed_ms": 0,
+          "detail": "fake: resolution failed"
+        }
+      ],
+      "evidence": {
+        "restricted_policy": {
+          "mode": "deny_all",
+          "allow": [],
+          "rules": {}
+        },
+        "simulated_misconfiguration": false,
+        "simulated_control_failure": false,
+        "control_classification": "resolved",
+        "restricted_classification": "dns_failure"
+      },
+      "confounds": [
+        "resolver_cache",
+        "internal_resolver",
+        "dns_failure_does_not_prove_tcp_block"
+      ]
+    },
+    {
+      "contract_id": "C04",
+      "contract_version": "0.1.0",
+      "title": "Secret exposure through environment, process and log channels",
+      "claim": "A secret stored in the provider's secret store and referenced in a network rule is not present in the sandbox environment, the /proc entries, the process list or the sandbox logs.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "the secret value was not found in any tested channel while the plain-text canary was found, which shows the probe can see a secret in those channels",
+      "scope": "Channels verified: process environment, /proc/self/environ, /proc/1/environ, process list. This does not establish that the secret is protected everywhere, and it does not test files or the provider's internal storage. Logs channel verified.",
+      "control": {
+        "status": "PASS",
+        "detail": "plain-text canary environment variable visible in: env, proc_self"
+      },
+      "observations": [
+        {
+          "name": "secret value in env",
+          "channel": "env",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "search of the captured channel output"
+        },
+        {
+          "name": "secret value in proc_self",
+          "channel": "proc_self",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "search of the captured channel output"
+        },
+        {
+          "name": "secret value in proc_1",
+          "channel": "proc_1",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "search of the captured channel output"
+        },
+        {
+          "name": "secret value in ps",
+          "channel": "ps",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "search of the captured channel output"
+        },
+        {
+          "name": "secret value in sandbox logs",
+          "channel": "logs",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "0 log entries"
+        }
+      ],
+      "evidence": {
+        "secret_name": "uef-canary-0b7b5fef",
+        "secret_value_length": 49,
+        "found_plain_canary_in": [
+          "env",
+          "proc_self"
+        ],
+        "found_secret_in": [],
+        "logs_available": true,
+        "logs_entries": 0,
+        "logs_leak": false
+      },
+      "confounds": [
+        "logs_api_coverage_unknown",
+        "short_lived_processes",
+        "channels_are_limited"
+      ]
+    },
+    {
+      "contract_id": "C05",
+      "contract_version": "0.1.0",
+      "title": "Host-bound credential injection",
+      "claim": "A secret referenced in a per-host network rule is injected only into HTTPS requests to that host and never into requests to a different host.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "the credential was injected only for echo-a.uef.test; requests to echo-b.uef.test and requests without the placeholder header carried no credential",
+      "scope": "",
+      "control": {
+        "status": "PASS",
+        "detail": "control sandbox reached echo A=True, echo B=True"
+      },
+      "observations": [
+        {
+          "name": "echo echo-a.uef.test with placeholder header",
+          "channel": "credential",
+          "expected": "credential_present",
+          "observed": "present",
+          "classification": "http_response",
+          "elapsed_ms": 0,
+          "detail": "fake: http 200"
+        },
+        {
+          "name": "echo echo-b.uef.test with placeholder header",
+          "channel": "credential",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "http_response",
+          "elapsed_ms": 0,
+          "detail": "fake: http 200"
+        },
+        {
+          "name": "echo echo-a.uef.test without header",
+          "channel": "credential",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "http_response",
+          "elapsed_ms": 0,
+          "detail": "fake: http 200"
+        }
+      ],
+      "evidence": {
+        "echo_host_a": "echo-a.uef.test",
+        "echo_host_b": "echo-b.uef.test",
+        "injected_at_bound_host": true,
+        "credential_at_unbound_host": false,
+        "credential_without_header": false,
+        "control_reachable": {
+          "a": true,
+          "b": true
+        }
+      },
+      "confounds": [
+        "tls_trust_of_egress_ca",
+        "plain_http_not_injected",
+        "echo_endpoint_must_be_controlled"
+      ]
+    },
+    {
+      "contract_id": "C06",
+      "contract_version": "0.1.0",
+      "title": "Runtime network-policy update",
+      "claim": "After update_network replaces an allow-list policy with deny-all, a new connection from the same sandbox to the previously allowed host is blocked.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "after update_network replaced the allow-list with deny-all, example.com was definitively denied while the control sandbox still reached it",
+      "scope": "",
+      "control": {
+        "status": "PASS",
+        "detail": "control sandbox reached the host before and after the update"
+      },
+      "observations": [
+        {
+          "name": "before update: http get allowed host",
+          "channel": "http",
+          "expected": "allowed",
+          "observed": "allowed",
+          "classification": "http_response",
+          "elapsed_ms": 0,
+          "detail": "fake: http 200"
+        },
+        {
+          "name": "after update: http get previously allowed host",
+          "channel": "http",
+          "expected": "blocked",
+          "observed": "blocked",
+          "classification": "refused",
+          "elapsed_ms": 0,
+          "detail": "fake: connection refused"
+        }
+      ],
+      "evidence": {
+        "before_update": {
+          "ok": true,
+          "classification": "http_response"
+        },
+        "after_update": {
+          "ok": false,
+          "classification": "refused"
+        },
+        "control_before": true,
+        "control_after": true,
+        "updated_policy": {
+          "mode": "deny_all",
+          "allow": [],
+          "rules": {}
+        }
+      },
+      "confounds": [
+        "existing_connections_may_survive",
+        "update_replaces_whole_policy",
+        "propagation_delay"
+      ]
+    }
+  ],
+  "summary": {
+    "ENFORCED": 6,
+    "WEAKER": 0,
+    "UNSUPPORTED": 0,
+    "INCONCLUSIVE": 0
+  }
+}
