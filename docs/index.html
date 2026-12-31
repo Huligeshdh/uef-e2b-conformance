@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UEF — E2B sandbox security conformance</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; }
+  .sub { opacity: .75; margin: 0 0 2rem; }
+  h2 { font-size: 1.15rem; margin: 2.2rem 0 .5rem; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { padding: 14px 16px; border-radius: 8px; background: rgba(127,127,127,.12); overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(127,127,127,.3); vertical-align: top; }
+  a { color: inherit; }
+  .verdict { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>UEF — E2B security conformance</h1>
+  <p class="sub">Does your E2B sandbox really enforce the egress, DNS and credential policy you configured?</p>
+
+  <p>UEF runs six contracts from inside an E2B sandbox, compares each with an unrestricted control
+  sandbox in the same run, and writes a JSON report with a four-state verdict.</p>
+
+  <h2>Try it without an API key</h2>
+<pre>pip install uef-conformance
+uef-conformance run --fake enforced</pre>
+
+  <h2>The six contracts</h2>
+  <table>
+    <tr><th>ID</th><th>Contract</th></tr>
+    <tr><td>C01</td><td>Deny-all egress</td></tr>
+    <tr><td>C02</td><td>Domain allow-list</td></tr>
+    <tr><td>C03</td><td>DNS under deny-all</td></tr>
+    <tr><td>C04</td><td>Secret exposure through env, /proc, ps and logs</td></tr>
+    <tr><td>C05</td><td>Host-bound credential injection</td></tr>
+    <tr><td>C06</td><td>Runtime network-policy update</td></tr>
+  </table>
+
+  <h2>Verdicts</h2>
+  <table>
+    <tr><td class="verdict">ENFORCED</td><td>the control passed and the evidence supports the claim</td></tr>
+    <tr><td class="verdict">WEAKER</td><td>the sandbox did something the policy should prohibit</td></tr>
+    <tr><td class="verdict">UNSUPPORTED</td><td>the provider does not expose the capability; no claim is made</td></tr>
+    <tr><td class="verdict">INCONCLUSIVE</td><td>failed control, timeout, 429/5xx or an ambiguous error — never treated as enforcement</td></tr>
+  </table>
+
+  <h2>Three interfaces, one engine</h2>
+<pre>uef-conformance run --contracts C01,C02,C03,C04,C06 --json live-report.json</pre>
+<pre>from uef import UEF
+report = await UEF(api_key="...").run(["C01", "C02"])</pre>
+<pre>import { UEF } from "@uef/sdk";
+const report = await new UEF({ apiKey: process.env.E2B_API_KEY }).run();</pre>
+
+  <h2>What it does not prove</h2>
+  <p>It does not prove a sandbox is secure or that no bypass exists, and it does not test the
+  hypervisor, kernel or microVM boundary. E2B is the only provider today.</p>
+
+  <p><a href="https://github.com/Huligeshdh/uef-e2b-conformance">GitHub repository</a> ·
+     <a href="https://github.com/Huligeshdh/uef-e2b-conformance/blob/main/docs/methodology.md">Methodology</a> ·
+     <a href="https://github.com/Huligeshdh/uef-e2b-conformance/blob/main/docs/contracts.md">Contracts</a> ·
+     <a href="https://github.com/Huligeshdh/uef-e2b-conformance/blob/main/docs/tutorials/fake-mode.md">Tutorial</a></p>
+  <p class="sub">Apache-2.0. Independent project, not affiliated with E2B.</p>
+</main>
+</body>
+</html>

@@ -1,5 +1,10 @@
 # UEF — E2B security conformance
 
+[![ci](https://github.com/Huligeshdh/uef-e2b-conformance/actions/workflows/ci.yml/badge.svg)](https://github.com/Huligeshdh/uef-e2b-conformance/actions/workflows/ci.yml)
+[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
+[![node](https://img.shields.io/badge/node-%E2%89%A520-3c873a.svg)](sdks/typescript/package.json)
+
 **A small CLI and two SDKs that test whether an E2B sandbox actually enforces the egress, DNS and
 credential policy that was configured for it.**
 
@@ -8,7 +13,7 @@ not a sandbox platform, not an agent runtime and not a competitor to E2B or to a
 provider. It runs six contracts against E2B, with a positive control for each, and writes a
 machine-readable report with a four-state verdict.
 
-> Status: **v0.1.2 — spike complete**. All six contracts returned `ENFORCED` against real E2B
+> Status: **v0.2.0 — CLI, Python SDK and TypeScript SDK**. All six contracts returned `ENFORCED` against real E2B
 > sandboxes on 2026-12-31 (see [Live E2B Verification](#live-e2b-verification)). The unit and
 > acceptance suites run offline against an in-memory fake provider; live runs require
 > `E2B_API_KEY`.
@@ -235,6 +240,15 @@ deliberately allow-all sandbox must be `WEAKER`, and a failed control must be `I
 | C05 gets HTTP 403 from `*.workers.dev` | Cloudflare's Browser Integrity Check rejects library default User-Agents; the probe sends `uef-conformance/0.1` — update to ≥ 0.1.2 |
 | TypeScript SDK: `CLI_NOT_FOUND` | install the engine: `pip install uef-conformance`, or pass `options.python` |
 | A verdict is `INCONCLUSIVE` with "positive control failed" | the control sandbox could not reach the target; nothing is claimed — re-run or check the target |
+
+## Tutorials
+
+- [Fake mode](docs/tutorials/fake-mode.md) — no API key, no cost
+- [A real E2B run](docs/tutorials/real-e2b.md)
+- [Python SDK](docs/tutorials/python-sdk.md)
+- [TypeScript SDK](docs/tutorials/typescript-sdk.md)
+- [GitHub Actions](docs/tutorials/github-actions.md)
+- [Two-minute demo](launch/demo/transcript.md) — real captured output
 
 ## Contributing
 
