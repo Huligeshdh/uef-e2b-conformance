@@ -33,5 +33,12 @@
 - Show HN posts must link to something you can try; the repo is public and fake mode needs no key.
 - Reply to every comment in the first 3 hours; be factual, no marketing language.
 - Do not ask for upvotes anywhere.
-- Post **only after** PyPI/npm are published (the README install line must work), otherwise say
-  "install from source" in the text.
+- Published on 2026-12-31: `pip install uef-conformance` and `npm install uef-sdk` both work — the install line in the text is verified.
+
+**Links to include:**
+
+- Repo: https://github.com/Huligeshdh/uef-e2b-conformance
+- PyPI: https://pypi.org/project/uef-conformance/ (CLI + Python SDK)
+- npm: https://www.npmjs.com/package/uef-sdk (TypeScript SDK)
+- Release: https://github.com/Huligeshdh/uef-e2b-conformance/releases/tag/v0.2.0
+- Docs: https://github.com/Huligeshdh/uef-e2b-conformance/tree/main/docs/tutorials

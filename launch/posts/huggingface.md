@@ -35,3 +35,11 @@ boundary. All six contracts returned ENFORCED on 2026-12-31 (e2b SDK 2.68.1).
 
 **Posting guidelines:** use the "Community" / "Posts" section of your HF profile or a relevant
 community discussion; one post. No claims of endorsement. Link the repo.
+
+**Links to include:**
+
+- Repo: https://github.com/Huligeshdh/uef-e2b-conformance
+- PyPI: https://pypi.org/project/uef-conformance/ (CLI + Python SDK)
+- npm: https://www.npmjs.com/package/uef-sdk (TypeScript SDK)
+- Release: https://github.com/Huligeshdh/uef-e2b-conformance/releases/tag/v0.2.0
+- Docs: https://github.com/Huligeshdh/uef-e2b-conformance/tree/main/docs/tutorials

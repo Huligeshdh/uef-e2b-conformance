@@ -28,3 +28,11 @@
 
 **Posting guidelines:** one post, no tagging people you don't know, no engagement-bait. Add the
 repo link in the first comment if you prefer to keep the post text clean.
+
+**Links to include:**
+
+- Repo: https://github.com/Huligeshdh/uef-e2b-conformance
+- PyPI: https://pypi.org/project/uef-conformance/ (CLI + Python SDK)
+- npm: https://www.npmjs.com/package/uef-sdk (TypeScript SDK)
+- Release: https://github.com/Huligeshdh/uef-e2b-conformance/releases/tag/v0.2.0
+- Docs: https://github.com/Huligeshdh/uef-e2b-conformance/tree/main/docs/tutorials

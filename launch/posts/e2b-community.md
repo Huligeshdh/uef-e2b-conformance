@@ -27,3 +27,11 @@
 **Posting guidelines:** post in the community "show and tell" / "community projects" channel if one
 exists; otherwise a single message in the general channel. State clearly it is independent and not
 an E2B product. Do not DM maintainers.
+
+**Links to include:**
+
+- Repo: https://github.com/Huligeshdh/uef-e2b-conformance
+- PyPI: https://pypi.org/project/uef-conformance/ (CLI + Python SDK)
+- npm: https://www.npmjs.com/package/uef-sdk (TypeScript SDK)
+- Release: https://github.com/Huligeshdh/uef-e2b-conformance/releases/tag/v0.2.0
+- Docs: https://github.com/Huligeshdh/uef-e2b-conformance/tree/main/docs/tutorials

@@ -43,3 +43,11 @@ I would value a check: run it against your own E2B setup and tell me if a verdic
 - Possible secondary subreddits, each with its own rules: r/netsec (strict self-promotion rules —
   ask the mods first), r/devops, r/AI_Agents. Do not post to more than one per day.
 - Include the limitations paragraph; omit it and it reads as marketing.
+
+**Links to include:**
+
+- Repo: https://github.com/Huligeshdh/uef-e2b-conformance
+- PyPI: https://pypi.org/project/uef-conformance/ (CLI + Python SDK)
+- npm: https://www.npmjs.com/package/uef-sdk (TypeScript SDK)
+- Release: https://github.com/Huligeshdh/uef-e2b-conformance/releases/tag/v0.2.0
+- Docs: https://github.com/Huligeshdh/uef-e2b-conformance/tree/main/docs/tutorials

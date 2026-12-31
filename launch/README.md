@@ -21,3 +21,14 @@ Everything needed to make UEF discoverable, with honest numbers.
 Related: `docs/CONTRIBUTORS.md` (first-time contributor guide), `docs/tutorials/` (five tutorials),
 `docs/COMMUNITY.md` (roadmap, Discussions guidance), `scripts/adoption_report.py` (metrics from
 public APIs — never typed by hand).
+| `outreach-plan.md` | platform order, rules and the message skeleton |
+| `targets.md` | public communities and projects to approach (no contacts) |
+| `four-week-plan.md` | the four-week execution plan with targets |
+| `contributor-recruitment.md` | how to find and keep the first contributors |
+| `posts/reddit-ai-engineering.md` | Reddit AI-engineering post |
+| `posts/discord.md` | Discord showcase message |
+| `../reports/github-launch-readiness.md` | verified launch checklist |
+| `../reports/global-adoption-dashboard.md` | adoption numbers (verified / targets) |
+| `../docs/EXTERNAL_ADOPTION.md` | external test-report program + privacy guide |
+| `../docs/TROUBLESHOOTING.md` | troubleshooting table |
+| `../docs/tutorials/quickstart-60s.md` | 60-second quickstart |

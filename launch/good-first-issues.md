@@ -1,47 +1,49 @@
 # Five good-first-issues
 
-Create each one with the **good first issue** label. They are small, real and do not touch the
+Create each one with the **good first issue** label. They are small, real, and none touches the
 security semantics of the six contracts.
 
 ---
 
-### 1. Add a `--quiet` flag to the CLI
+### 1. Documentation — fill the troubleshooting table from real error strings
 
-**Body:** `uef-conformance run --quiet` should print only the summary line (`summary: ENFORCED=…`).
-Today the CLI always prints the per-contract details. Touches `src/uef_conformance/cli.py` only.
-Add a test in `tests/unit/` that runs the CLI with `--quiet` and checks the output has no `reason:` line.
-
----
-
-### 2. Add fixtures for `rate_limited` and `server_error`
-
-**Body:** the fake provider has behaviours `rate_limited` and `server_error` that return INCONCLUSIVE.
-Add `tests/fixtures/rate_limited.json` and `tests/fixtures/server_error.json` (copy the shape of
-`tests/fixtures/timeout.json`), then run `python -m pytest tests/cross_sdk -q` and make both SDKs agree.
-See `CONTRIBUTING.md` → "Adding a shared compatibility fixture".
+**Body:** run `uef-conformance doctor`, `uef-conformance run` with no `E2B_API_KEY`,
+`uef-conformance run --contracts C99`, and `uef-conformance validate` on a bad file. Compare every
+error message you see with `docs/TROUBLESHOOTING.md` and add the missing rows (symptom → cause →
+fix). Only documentation.
 
 ---
 
-### 3. Document every CLI error message in a troubleshooting table
+### 2. SDK example — a TypeScript example that writes the report to a file
 
-**Body:** run `uef-conformance doctor`, `run` without `E2B_API_KEY`, `run --contracts C99`,
-`validate` on a bad file. Collect every error string the CLI prints and add a row for each to the
-README troubleshooting table with the fix.
-
----
-
-### 4. Add a TypeScript example that writes the report to a file
-
-**Body:** `examples/typescript/quickstart/json_report.mjs` — run C01 and C03 in fake mode, write
-`report.json`, print the path and the overall verdict. Mirror `examples/python/quickstart/json_report.py`.
+**Body:** add `examples/typescript/quickstart/json_report.mjs`: run C01 and C03 in fake mode, write
+`report.json`, print the path and the overall verdict. Mirror
+`examples/python/quickstart/json_report.py`. Add it to `examples/typescript/quickstart/README.md`.
 
 ---
 
-### 5. Make the CLI accept `--json -` (report to stdout)
+### 3. Cross-platform testing — record a Windows/macOS/Linux run
 
-**Body:** today `--json` takes a file path. With `--json -`, write the report JSON to stdout and
-nothing else (no human summary). Add a test. Touches `src/uef_conformance/cli.py` and
-`src/uef_conformance/report.py`.
+**Body:** run the test suite (`python -m pytest -q`, `npm test` in `sdks/typescript`) on your OS
+and Python/Node versions and add a row to a new `docs/PLATFORMS.md` table (OS, Python, Node, result,
+notes). If something fails, open an issue with the output. The CI covers Linux only today.
+
+---
+
+### 4. Report validation — a test that rejects a report with a missing field
+
+**Body:** in `tests/unit/test_report.py` add a test that removes a required field (e.g.
+`results[0].verdict` or `run.run_id`) from a valid report and asserts `validate_report` reports the
+problem. Use the existing fixtures in `tests/fixtures/` as a starting point.
+
+---
+
+### 5. Reproducibility — a `scripts/check.sh` that runs everything
+
+**Body:** add a small script that runs `python -m pytest -q`, `python scripts/export_schemas.py`
+(and fails if `schemas/` changes), `uef-conformance validate examples/report.example.json`, and the
+TypeScript build + tests. Document it in `CONTRIBUTING.md`. It must exit non-zero on the first
+failure.
 
 ---
 
