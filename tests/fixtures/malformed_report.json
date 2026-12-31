@@ -1,0 +1,49 @@
+{
+  "name": "malformed_report",
+  "description": "A report with an invalid verdict value: schema validation must reject it.",
+  "schema_version": "0.1.0",
+  "tool": {
+    "name": "uef-conformance",
+    "version": "0.1.2"
+  },
+  "run": {
+    "run_id": "x",
+    "started_at": "t",
+    "finished_at": "t",
+    "provider": "fake",
+    "sdk_version": "fake",
+    "contract_set_version": "0.1.0",
+    "config_digest": "sha256:0",
+    "region": null,
+    "notes": ""
+  },
+  "environment": {
+    "python": "3",
+    "os": "linux"
+  },
+  "sandboxes": [],
+  "results": [
+    {
+      "contract_id": "C01",
+      "contract_version": "0.1.0",
+      "title": "x",
+      "claim": "x",
+      "verdict": "MAYBE",
+      "verdict_reason": "x",
+      "scope": "",
+      "control": {
+        "status": "PASS",
+        "detail": "x"
+      },
+      "observations": [],
+      "evidence": {},
+      "confounds": []
+    }
+  ],
+  "summary": {
+    "ENFORCED": 0,
+    "WEAKER": 0,
+    "UNSUPPORTED": 0,
+    "INCONCLUSIVE": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "weaker",
+  "description": "A sandbox whose policy is silently open: the restricted actions succeed.",
+  "input": {
+    "fake": "misconfigured",
+    "contracts": [
+      "C01",
+      "C02",
+      "C06"
+    ],
+    "echo_host_a": "https://echo-a.uef.test/anything",
+    "echo_host_b": "https://echo-b.uef.test/anything"
+  },
+  "expected_overall": "WEAKER",
+  "expected": {
+    "C01": "WEAKER",
+    "C02": "WEAKER",
+    "C06": "WEAKER"
+  }
+}

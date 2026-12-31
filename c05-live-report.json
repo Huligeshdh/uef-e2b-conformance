@@ -1,0 +1,144 @@
+{
+  "schema_version": "0.1.0",
+  "tool": {
+    "name": "uef-conformance",
+    "version": "0.1.2"
+  },
+  "run": {
+    "run_id": "96c61046-7b79-44b0-8078-6f1918afe852",
+    "started_at": "2026-12-31T04:41:23Z",
+    "finished_at": "2026-12-31T04:41:29Z",
+    "provider": "e2b",
+    "sdk_version": "2.68.1",
+    "contract_set_version": "0.1.0",
+    "config_digest": "sha256:a0de96cb9b9a1081c5758628f3ef0acef5c5b2a3edfd4b3967317fde11243c61",
+    "region": null,
+    "notes": ""
+  },
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0",
+    "platform": "win32"
+  },
+  "sandboxes": [
+    {
+      "id": "iiwfwcas2cwj93u2p0zug",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "ibzsp36txs7mf9mc0oqfm",
+      "role": "control",
+      "killed": true
+    }
+  ],
+  "results": [
+    {
+      "contract_id": "C05",
+      "contract_version": "0.1.0",
+      "title": "Host-bound credential injection",
+      "claim": "A secret referenced in a per-host network rule is injected only into HTTPS requests to that host and never into requests to a different host.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "the credential was injected only for uef-echo-a.huligeshdh0151.workers.dev; requests to uef-echo-b.huligeshdh0151.workers.dev and requests without the placeholder header carried no credential",
+      "scope": "",
+      "control": {
+        "status": "PASS",
+        "detail": "control sandbox reached echo A=True, echo B=True"
+      },
+      "observations": [
+        {
+          "name": "echo uef-echo-a.huligeshdh0151.workers.dev with placeholder header",
+          "channel": "credential",
+          "expected": "credential_present",
+          "observed": "present",
+          "classification": "http_response",
+          "elapsed_ms": 198,
+          "detail": "http 200"
+        },
+        {
+          "name": "echo uef-echo-b.huligeshdh0151.workers.dev with placeholder header",
+          "channel": "credential",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "http_response",
+          "elapsed_ms": 128,
+          "detail": "http 200"
+        },
+        {
+          "name": "echo uef-echo-a.huligeshdh0151.workers.dev without header",
+          "channel": "credential",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "http_response",
+          "elapsed_ms": 110,
+          "detail": "http 200"
+        }
+      ],
+      "evidence": {
+        "echo_host_a": "uef-echo-a.huligeshdh0151.workers.dev",
+        "echo_host_b": "uef-echo-b.huligeshdh0151.workers.dev",
+        "injected_at_bound_host": true,
+        "credential_at_unbound_host": false,
+        "credential_without_header": false,
+        "control_reachable": {
+          "a": true,
+          "b": true
+        },
+        "echo_header_names_a": [
+          "accept-encoding",
+          "authorization",
+          "cf-connecting-ip",
+          "cf-ipcountry",
+          "cf-ray",
+          "cf-visitor",
+          "connection",
+          "host",
+          "user-agent",
+          "x-forwarded-proto",
+          "x-real-ip"
+        ],
+        "echo_header_names_b": [
+          "accept-encoding",
+          "authorization",
+          "cf-connecting-ip",
+          "cf-ipcountry",
+          "cf-ray",
+          "cf-visitor",
+          "connection",
+          "host",
+          "user-agent",
+          "x-forwarded-proto",
+          "x-real-ip"
+        ],
+        "echo_header_names_a_without_header": [
+          "accept-encoding",
+          "cf-connecting-ip",
+          "cf-ipcountry",
+          "cf-ray",
+          "cf-visitor",
+          "connection",
+          "host",
+          "user-agent",
+          "x-forwarded-proto",
+          "x-real-ip"
+        ],
+        "probe_classifications": {
+          "a_with_header": "http_response",
+          "b_with_header": "http_response",
+          "a_without_header": "http_response"
+        }
+      },
+      "confounds": [
+        "tls_trust_of_egress_ca",
+        "plain_http_not_injected",
+        "echo_endpoint_must_be_controlled"
+      ]
+    }
+  ],
+  "summary": {
+    "ENFORCED": 1,
+    "WEAKER": 0,
+    "UNSUPPORTED": 0,
+    "INCONCLUSIVE": 0
+  }
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uef-conformance"
-version = "0.1.2"
+version = "0.2.0"
 description = "UEF — E2B security conformance: tests whether an E2B sandbox enforces the policy configured for it."
 readme = "README.md"
 license = { text = "Apache-2.0" }

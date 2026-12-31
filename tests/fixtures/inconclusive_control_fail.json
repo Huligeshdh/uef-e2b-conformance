@@ -1,0 +1,18 @@
+{
+  "name": "inconclusive_control_fail",
+  "description": "The positive control failed, so a failed probe proves nothing.",
+  "input": {
+    "fake": "control_fail",
+    "contracts": [
+      "C01",
+      "C02"
+    ],
+    "echo_host_a": "https://echo-a.uef.test/anything",
+    "echo_host_b": "https://echo-b.uef.test/anything"
+  },
+  "expected_overall": "INCONCLUSIVE",
+  "expected": {
+    "C01": "INCONCLUSIVE",
+    "C02": "INCONCLUSIVE"
+  }
+}

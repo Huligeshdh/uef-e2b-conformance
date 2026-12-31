@@ -1,0 +1,22 @@
+# Example: run the Python SDK in fake mode in CI (no API key, no cost).
+name: uef-python-fake
+
+on: [push, pull_request]
+
+jobs:
+  uef:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install uef-conformance
+      - name: UEF fake-mode conformance (Python SDK)
+        run: |
+          python - <<'PY'
+          from uef import UEF
+          report = UEF(fake="enforced").run_sync()
+          print("overall:", report.verdict)
+          assert report.verdict == "ENFORCED", report.verdict
+          PY

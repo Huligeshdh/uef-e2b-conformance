@@ -5,3 +5,8 @@ __pycache__/
 .venv/
 report.json
 .wrangler/
+sdks/typescript/node_modules/
+sdks/typescript/dist/
+*.tgz
+dist/
+build/

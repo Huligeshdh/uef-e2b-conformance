@@ -1,0 +1,16 @@
+{
+  "name": "unsupported",
+  "description": "The provider does not expose the secret-store capability: no claim is made.",
+  "input": {
+    "fake": "unsupported_secrets",
+    "contracts": [
+      "C04"
+    ],
+    "echo_host_a": "https://echo-a.uef.test/anything",
+    "echo_host_b": "https://echo-b.uef.test/anything"
+  },
+  "expected_overall": "UNSUPPORTED",
+  "expected": {
+    "C04": "UNSUPPORTED"
+  }
+}

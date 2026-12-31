@@ -6,14 +6,22 @@
 report. It is a testing tool. It is not a security boundary and it does not make a sandbox
 secure.
 
+## Supported versions
+
+| Version | Supported |
+| --- | --- |
+| 0.1.x | yes (current) |
+
 ## Handling of secrets
 
-- The E2B API key is read from the `E2B_API_KEY` environment variable only. It is never written to
-  a report, never logged, and never passed into a sandbox.
+- The E2B API key is read from the `E2B_API_KEY` environment variable (or passed to the SDK). It is
+  never written to a report, never logged, and never passed into a sandbox.
 - Canary secrets created by C04 and C05 are registered with a redactor as soon as they exist;
   every string that reaches the report or the logs passes through the redactor.
 - Canary secrets are destroyed at the end of the contract that created them.
 - Reports contain booleans and classifications, not secret values or placeholders.
+- The TypeScript SDK passes the API key to the Python engine through the child-process environment
+  only; it is never written to disk.
 
 ## Sandbox lifecycle
 
@@ -23,8 +31,9 @@ secure.
 
 ## Reporting a vulnerability
 
-Please open a private security advisory on GitHub rather than a public issue, and include the
-version, the command and the report.
+Please open a private security advisory on GitHub
+(https://github.com/Huligeshdh/uef-e2b-conformance/security/advisories/new) rather than a public
+issue, and include the version, the command and the report.
 
 ## Out of scope
 

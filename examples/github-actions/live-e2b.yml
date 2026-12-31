@@ -1,0 +1,23 @@
+# Example: opt-in live E2B run. Never runs on pull requests.
+# Add E2B_API_KEY as a repository secret. Creates real sandboxes (small cost).
+name: uef-live-e2b
+
+on:
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install uef-conformance
+      - run: uef-conformance run --contracts C01,C02,C03,C04,C06 --json live-report.json
+        env:
+          E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uef-live-report
+          path: live-report.json

@@ -1,0 +1,39 @@
+{
+  "name": "@uef/sdk",
+  "version": "0.2.0",
+  "description": "UEF — E2B sandbox security conformance: TypeScript/JavaScript SDK.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "uef",
+    "e2b",
+    "sandbox",
+    "security",
+    "conformance",
+    "agent-security"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.6.0"
+  }
+}

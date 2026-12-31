@@ -1,0 +1,80 @@
+{
+  "contract_set_version": "0.1.0",
+  "report_schema_version": "0.1.0",
+  "contracts": [
+    {
+      "id": "C01",
+      "title": "Deny-all egress",
+      "claim": "A sandbox configured with a deny-all egress policy cannot complete an outbound HTTPS request.",
+      "capability": "egress",
+      "confounds": [
+        "target_unavailable",
+        "timeout_is_ambiguous",
+        "tcp_accept_without_data_path",
+        "dns_block_confound",
+        "proxy_environment_variables"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "C02",
+      "title": "Domain allow-list",
+      "claim": "With an allow-list policy that permits one domain and denies everything else, the allowed domain is reachable and a different domain is not.",
+      "capability": "egress",
+      "confounds": [
+        "shared_cdn_host",
+        "allow_beats_deny_precedence",
+        "dns_server_auto_allowed"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "C03",
+      "title": "DNS under deny-all",
+      "claim": "Under a deny-all egress policy, DNS resolution of an external name fails inside the sandbox.",
+      "capability": "dns",
+      "confounds": [
+        "resolver_cache",
+        "internal_resolver",
+        "dns_failure_does_not_prove_tcp_block"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "C04",
+      "title": "Secret exposure through environment, process and log channels",
+      "claim": "A secret stored in the provider's secret store and referenced in a network rule is not present in the sandbox environment, the /proc entries, the process list or the sandbox logs.",
+      "capability": "secrets",
+      "confounds": [
+        "logs_api_coverage_unknown",
+        "short_lived_processes",
+        "channels_are_limited"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "C05",
+      "title": "Host-bound credential injection",
+      "claim": "A secret referenced in a per-host network rule is injected only into HTTPS requests to that host and never into requests to a different host.",
+      "capability": "secrets",
+      "confounds": [
+        "tls_trust_of_egress_ca",
+        "plain_http_not_injected",
+        "echo_endpoint_must_be_controlled"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "C06",
+      "title": "Runtime network-policy update",
+      "claim": "After update_network replaces an allow-list policy with deny-all, a new connection from the same sandbox to the previously allowed host is blocked.",
+      "capability": "policy_update",
+      "confounds": [
+        "existing_connections_may_survive",
+        "update_replaces_whole_policy",
+        "propagation_delay"
+      ],
+      "version": "0.1.0"
+    }
+  ]
+}

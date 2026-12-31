@@ -1,0 +1,26 @@
+{
+  "name": "enforced",
+  "description": "All six contracts pass against a correctly configured fake sandbox.",
+  "input": {
+    "fake": "enforced",
+    "contracts": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "echo_host_a": "https://echo-a.uef.test/anything",
+    "echo_host_b": "https://echo-b.uef.test/anything"
+  },
+  "expected_overall": "ENFORCED",
+  "expected": {
+    "C01": "ENFORCED",
+    "C02": "ENFORCED",
+    "C03": "ENFORCED",
+    "C04": "ENFORCED",
+    "C05": "ENFORCED",
+    "C06": "ENFORCED"
+  }
+}

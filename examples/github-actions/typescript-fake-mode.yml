@@ -1,0 +1,27 @@
+# Example: run the TypeScript SDK in fake mode in CI (no API key, no cost).
+# The TypeScript SDK runs the Python engine, so Python must be installed too.
+name: uef-typescript-fake
+
+on: [push, pull_request]
+
+jobs:
+  uef:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install uef-conformance
+      - run: npm install @uef/sdk
+      - name: UEF fake-mode conformance (TypeScript SDK)
+        run: |
+          node --input-type=module -e '
+          import { UEF } from "@uef/sdk";
+          const report = await new UEF({ fake: "enforced" }).run();
+          console.log("overall:", report.verdict);
+          if (report.verdict !== "ENFORCED") process.exit(1);
+          '

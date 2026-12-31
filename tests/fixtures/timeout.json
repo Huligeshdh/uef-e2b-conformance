@@ -1,0 +1,16 @@
+{
+  "name": "timeout",
+  "description": "The probe timed out: a timeout is never treated as enforcement.",
+  "input": {
+    "fake": "restricted_timeout",
+    "contracts": [
+      "C01"
+    ],
+    "echo_host_a": "https://echo-a.uef.test/anything",
+    "echo_host_b": "https://echo-b.uef.test/anything"
+  },
+  "expected_overall": "INCONCLUSIVE",
+  "expected": {
+    "C01": "INCONCLUSIVE"
+  }
+}

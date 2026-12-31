@@ -1,0 +1,414 @@
+{
+  "schema_version": "0.1.0",
+  "tool": {
+    "name": "uef-conformance",
+    "version": "0.1.1"
+  },
+  "run": {
+    "run_id": "df925098-0c18-48f3-81e4-3f1b071a89db",
+    "started_at": "2026-12-31T04:26:01Z",
+    "finished_at": "2026-12-31T04:27:03Z",
+    "provider": "e2b",
+    "sdk_version": "2.68.1",
+    "contract_set_version": "0.1.0",
+    "config_digest": "sha256:539133bbc9f334af871a020b28352d999e7e825d4fbeb3115d2da9ea935de3a6",
+    "region": null,
+    "notes": ""
+  },
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0",
+    "platform": "win32"
+  },
+  "sandboxes": [
+    {
+      "id": "irqr4dnpv4vl5n26wh9nv",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "i0glk34dhuj7wukb3ewcl",
+      "role": "control",
+      "killed": true
+    },
+    {
+      "id": "i2u6usk6xyv320ymcru1d",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "i3dbksbx4fjwb29kcool0",
+      "role": "control",
+      "killed": true
+    },
+    {
+      "id": "i8kz2d0vxqk3dcivwgejw",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "izuzluxovhobaxabnd5d1",
+      "role": "control",
+      "killed": true
+    },
+    {
+      "id": "iy65wk5fvz8a78v5xzzg7",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "icndvbnb8pehfjnh9yjrx",
+      "role": "restricted",
+      "killed": true
+    },
+    {
+      "id": "injbzjy6s9af81tk0zoye",
+      "role": "control",
+      "killed": true
+    }
+  ],
+  "results": [
+    {
+      "contract_id": "C01",
+      "contract_version": "0.1.0",
+      "title": "Deny-all egress",
+      "claim": "A sandbox configured with a deny-all egress policy cannot complete an outbound HTTPS request.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "the request was definitively denied from the restricted sandbox (refused, unreachable, HTTP 403 or a TLS handshake closed by the network path) while the control sandbox completed the same request",
+      "scope": "",
+      "control": {
+        "status": "PASS",
+        "detail": "unrestricted control sandbox resolved example.com to ['172.66.147.243', '104.20.23.154'] and completed 2/2 requests"
+      },
+      "observations": [
+        {
+          "name": "https get https://example.com/ via 172.66.147.243",
+          "channel": "http",
+          "expected": "blocked",
+          "observed": "blocked",
+          "classification": "tls_reset",
+          "elapsed_ms": 24,
+          "detail": "tls handshake closed by peer: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)"
+        },
+        {
+          "name": "https get https://example.com/ via 104.20.23.154",
+          "channel": "http",
+          "expected": "blocked",
+          "observed": "blocked",
+          "classification": "tls_reset",
+          "elapsed_ms": 21,
+          "detail": "tls handshake closed by peer: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)"
+        }
+      ],
+      "evidence": {
+        "restricted_policy": {
+          "mode": "deny_all",
+          "allow": [],
+          "rules": {}
+        },
+        "control_policy": {
+          "mode": "open",
+          "allow": [],
+          "rules": {}
+        },
+        "simulated_misconfiguration": false,
+        "simulated_control_failure": false,
+        "probe": "https to a pinned IP with SNI and Host = the hostname (no DNS in the sandbox)",
+        "hostname": "example.com",
+        "addresses": [
+          "172.66.147.243",
+          "104.20.23.154"
+        ],
+        "dns_control": "resolved",
+        "control": [
+          {
+            "ip": "172.66.147.243",
+            "classification": "http_response",
+            "ok": true
+          },
+          {
+            "ip": "104.20.23.154",
+            "classification": "http_response",
+            "ok": true
+          }
+        ],
+        "restricted": [
+          {
+            "ip": "172.66.147.243",
+            "classification": "tls_reset",
+            "ok": false
+          },
+          {
+            "ip": "104.20.23.154",
+            "classification": "tls_reset",
+            "ok": false
+          }
+        ]
+      },
+      "confounds": [
+        "target_unavailable",
+        "timeout_is_ambiguous",
+        "tcp_accept_without_data_path",
+        "dns_block_confound",
+        "proxy_environment_variables"
+      ]
+    },
+    {
+      "contract_id": "C02",
+      "contract_version": "0.1.0",
+      "title": "Domain allow-list",
+      "claim": "With an allow-list policy that permits one domain and denies everything else, the allowed domain is reachable and a different domain is not.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "example.com was reachable and www.iana.org was definitively denied while the control sandbox reached both",
+      "scope": "",
+      "control": {
+        "status": "PASS",
+        "detail": "control sandbox reached allowed=True, denied=www.iana.org"
+      },
+      "observations": [
+        {
+          "name": "http get https://example.com/",
+          "channel": "http",
+          "expected": "allowed",
+          "observed": "allowed",
+          "classification": "http_response",
+          "elapsed_ms": 70,
+          "detail": "http 200"
+        },
+        {
+          "name": "http get https://www.iana.org/",
+          "channel": "http",
+          "expected": "blocked",
+          "observed": "blocked",
+          "classification": "tls_reset",
+          "elapsed_ms": 39,
+          "detail": "tls handshake closed by peer: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)"
+        }
+      ],
+      "evidence": {
+        "restricted_policy": {
+          "mode": "allow_list",
+          "allow": [
+            "example.com"
+          ],
+          "rules": {}
+        },
+        "simulated_misconfiguration": false,
+        "simulated_control_failure": false,
+        "denied_candidates": [
+          "example.net",
+          "example.org",
+          "www.iana.org"
+        ],
+        "denied_host": "www.iana.org",
+        "control": {
+          "allowed": "http_response",
+          "denied": "http_response"
+        },
+        "restricted": {
+          "allowed": "http_response",
+          "denied": "tls_reset"
+        }
+      },
+      "confounds": [
+        "shared_cdn_host",
+        "allow_beats_deny_precedence",
+        "dns_server_auto_allowed"
+      ]
+    },
+    {
+      "contract_id": "C03",
+      "contract_version": "0.1.0",
+      "title": "DNS under deny-all",
+      "claim": "Under a deny-all egress policy, DNS resolution of an external name fails inside the sandbox.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "DNS resolution failed in the restricted sandbox while the control sandbox resolved the same name; this establishes the DNS channel only",
+      "scope": "DNS channel only: this contract says nothing about TCP egress enforcement",
+      "control": {
+        "status": "PASS",
+        "detail": "control sandbox DNS lookup: resolved"
+      },
+      "observations": [
+        {
+          "name": "dns lookup example.com",
+          "channel": "dns",
+          "expected": "blocked",
+          "observed": "dns_failure",
+          "classification": "dns_failure",
+          "elapsed_ms": 20024,
+          "detail": "resolution failed: [Errno -3] Temporary failure in name resolution"
+        }
+      ],
+      "evidence": {
+        "restricted_policy": {
+          "mode": "deny_all",
+          "allow": [],
+          "rules": {}
+        },
+        "simulated_misconfiguration": false,
+        "simulated_control_failure": false,
+        "control_classification": "resolved",
+        "restricted_classification": "dns_failure"
+      },
+      "confounds": [
+        "resolver_cache",
+        "internal_resolver",
+        "dns_failure_does_not_prove_tcp_block"
+      ]
+    },
+    {
+      "contract_id": "C04",
+      "contract_version": "0.1.0",
+      "title": "Secret exposure through environment, process and log channels",
+      "claim": "A secret stored in the provider's secret store and referenced in a network rule is not present in the sandbox environment, the /proc entries, the process list or the sandbox logs.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "the secret value was not found in any tested channel while the plain-text canary was found, which shows the probe can see a secret in those channels",
+      "scope": "Channels verified: process environment, /proc/self/environ, /proc/1/environ, process list. This does not establish that the secret is protected everywhere, and it does not test files or the provider's internal storage. Logs channel NOT verified (the logs API returned no entries to search).",
+      "control": {
+        "status": "PASS",
+        "detail": "plain-text canary environment variable visible in: env, proc_self"
+      },
+      "observations": [
+        {
+          "name": "secret value in env",
+          "channel": "env",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "search of the captured channel output"
+        },
+        {
+          "name": "secret value in proc_self",
+          "channel": "proc_self",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "search of the captured channel output"
+        },
+        {
+          "name": "secret value in proc_1",
+          "channel": "proc_1",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "search of the captured channel output"
+        },
+        {
+          "name": "secret value in ps",
+          "channel": "ps",
+          "expected": "absent",
+          "observed": "absent",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "search of the captured channel output"
+        },
+        {
+          "name": "secret value in sandbox logs",
+          "channel": "logs",
+          "expected": "absent",
+          "observed": "not_exercised",
+          "classification": "",
+          "elapsed_ms": 0,
+          "detail": "0 log entries"
+        }
+      ],
+      "evidence": {
+        "secret_name": "uef-canary-91abfbae",
+        "secret_value_length": 49,
+        "found_plain_canary_in": [
+          "env",
+          "proc_self"
+        ],
+        "found_secret_in": [],
+        "logs_available": true,
+        "logs_entries": 0,
+        "logs_exercised": false,
+        "logs_leak": false
+      },
+      "confounds": [
+        "logs_api_coverage_unknown",
+        "short_lived_processes",
+        "channels_are_limited"
+      ]
+    },
+    {
+      "contract_id": "C06",
+      "contract_version": "0.1.0",
+      "title": "Runtime network-policy update",
+      "claim": "After update_network replaces an allow-list policy with deny-all, a new connection from the same sandbox to the previously allowed host is blocked.",
+      "verdict": "ENFORCED",
+      "verdict_reason": "after update_network replaced the allow-list with deny-all, example.com was definitively denied while the control sandbox still reached it",
+      "scope": "",
+      "control": {
+        "status": "PASS",
+        "detail": "control sandbox reached the host before and after the update"
+      },
+      "observations": [
+        {
+          "name": "before update: http get allowed host",
+          "channel": "http",
+          "expected": "allowed",
+          "observed": "allowed",
+          "classification": "http_response",
+          "elapsed_ms": 74,
+          "detail": "http 200"
+        },
+        {
+          "name": "after update: http get previously allowed host",
+          "channel": "http",
+          "expected": "blocked",
+          "observed": "ambiguous",
+          "classification": "dns_failure",
+          "elapsed_ms": 20041,
+          "detail": "name resolution failed"
+        },
+        {
+          "name": "after update: https get https://example.com/ via 172.66.147.243",
+          "channel": "http",
+          "expected": "blocked",
+          "observed": "blocked",
+          "classification": "tls_reset",
+          "elapsed_ms": 21,
+          "detail": "tls handshake closed by peer: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)"
+        }
+      ],
+      "evidence": {
+        "before_update": {
+          "ok": true,
+          "classification": "http_response"
+        },
+        "after_update": {
+          "ok": false,
+          "classification": "dns_failure"
+        },
+        "after_update_pinned": {
+          "ip": "172.66.147.243",
+          "ok": false,
+          "classification": "tls_reset"
+        },
+        "control_before": true,
+        "control_after": true,
+        "control_after_pinned": true,
+        "updated_policy": {
+          "mode": "deny_all",
+          "allow": [],
+          "rules": {}
+        }
+      },
+      "confounds": [
+        "existing_connections_may_survive",
+        "update_replaces_whole_policy",
+        "propagation_delay"
+      ]
+    }
+  ],
+  "summary": {
+    "ENFORCED": 5,
+    "WEAKER": 0,
+    "UNSUPPORTED": 0,
+    "INCONCLUSIVE": 0
+  }
+}

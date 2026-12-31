@@ -8,7 +8,7 @@ from typing import Any, Optional
 SCHEMA_VERSION = "0.1.0"
 CONTRACT_SET_VERSION = "0.1.0"
 TOOL_NAME = "uef-conformance"
-TOOL_VERSION = "0.1.2"
+TOOL_VERSION = "0.2.0"
 
 
 class Verdict(str, Enum):

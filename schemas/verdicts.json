@@ -1,0 +1,20 @@
+{
+  "verdicts": [
+    "ENFORCED",
+    "WEAKER",
+    "UNSUPPORTED",
+    "INCONCLUSIVE"
+  ],
+  "definitions": {
+    "ENFORCED": "The claim was tested; the positive control passed and the evidence supports the exact claim.",
+    "WEAKER": "The restricted sandbox did something the configured policy should prohibit.",
+    "UNSUPPORTED": "The provider does not expose the capability being tested; no claim is made.",
+    "INCONCLUSIVE": "No reliable conclusion: failed control, timeout, 429/5xx, ambiguous error, or insufficient evidence."
+  },
+  "overall_verdict_rule": [
+    "WEAKER if any result is WEAKER",
+    "else INCONCLUSIVE if any result is INCONCLUSIVE",
+    "else UNSUPPORTED if any result is UNSUPPORTED",
+    "else ENFORCED (every result is ENFORCED)"
+  ]
+}

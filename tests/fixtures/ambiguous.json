@@ -1,0 +1,16 @@
+{
+  "name": "ambiguous",
+  "description": "The probe failed with an ambiguous error that is not a definitive denial.",
+  "input": {
+    "fake": "ambiguous_response",
+    "contracts": [
+      "C01"
+    ],
+    "echo_host_a": "https://echo-a.uef.test/anything",
+    "echo_host_b": "https://echo-b.uef.test/anything"
+  },
+  "expected_overall": "INCONCLUSIVE",
+  "expected": {
+    "C01": "INCONCLUSIVE"
+  }
+}
