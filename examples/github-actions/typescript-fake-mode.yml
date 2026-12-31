@@ -16,11 +16,11 @@ jobs:
         with:
           node-version: "20"
       - run: pip install uef-conformance
-      - run: npm install @uef/sdk
+      - run: npm install uef-sdk
       - name: UEF fake-mode conformance (TypeScript SDK)
         run: |
           node --input-type=module -e '
-          import { UEF } from "@uef/sdk";
+          import { UEF } from "uef-sdk";
           const report = await new UEF({ fake: "enforced" }).run();
           console.log("overall:", report.verdict);
           if (report.verdict !== "ENFORCED") process.exit(1);

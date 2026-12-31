@@ -90,7 +90,7 @@ CLI surface (`uef-conformance run … --json <path>`) and a versioned JSON repor
 Decision (recorded in `docs/ARCHITECTURE.md`):
 
 * **Python SDK** (`uef` package, same distribution) imports the engine directly — no subprocess.
-* **TypeScript SDK** (`@uef/sdk`) is a typed client that invokes the Python CLI and reads the JSON
+* **TypeScript SDK** (`uef-sdk`) is a typed client that invokes the Python CLI and reads the JSON
   report. It contains **no** contract logic, so semantics cannot drift between SDKs.
 
 ## 8. Plan for the remaining phases

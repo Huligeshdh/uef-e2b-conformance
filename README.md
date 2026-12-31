@@ -70,7 +70,7 @@ Three interfaces, one engine and one report format:
 | --- | --- | --- |
 | CLI | `pip install uef-conformance` (or `pipx install uef-conformance`) | `uef-conformance` |
 | Python SDK | `pip install uef-conformance` | `from uef import UEF` |
-| TypeScript SDK | `npm install @uef/sdk` | `import { UEF } from "@uef/sdk"` |
+| TypeScript SDK | `npm install uef-sdk` | `import { UEF } from "uef-sdk"` |
 
 Requirements:
 
@@ -108,7 +108,7 @@ asyncio.run(main())
 TypeScript:
 
 ```ts
-import { UEF } from "@uef/sdk";
+import { UEF } from "uef-sdk";
 
 const uef = new UEF({ fake: "enforced" });
 const report = await uef.run({ contracts: ["C01", "C03"] });

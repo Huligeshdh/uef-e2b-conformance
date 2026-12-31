@@ -23,7 +23,7 @@ Try it without a key:
     pip install uef-conformance
     uef-conformance run --fake enforced
 
-Python SDK: `from uef import UEF`. TypeScript SDK: `@uef/sdk`.
+Python SDK: `from uef import UEF`. TypeScript SDK: `uef-sdk`.
 
 Repo: https://github.com/Huligeshdh/uef-e2b-conformance
 

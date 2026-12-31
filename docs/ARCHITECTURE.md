@@ -11,7 +11,7 @@
                  └───────────────┬───────────────┘
         ┌────────────────────────┼─────────────────────────┐
         │                        │                         │
-   uef-conformance CLI      uef (Python SDK)         @uef/sdk (TypeScript)
+   uef-conformance CLI      uef (Python SDK)         uef-sdk (TypeScript)
    uef_conformance.cli      from uef import UEF      new UEF(...)
         │                        │                         │
         └── all three produce the same report JSON (schema_version 0.1.0) ──┘
@@ -84,4 +84,4 @@ runner returns **UNSUPPORTED** without running the contract — no claim is made
 * `schema_version` (report) — 0.1.0. Additive fields are allowed; existing fields keep their meaning.
 * `contract_set_version` — 0.1.0. Contract ids are stable (`C01`–`C06`); a contract's `version`
   changes when its claim or verdict rule changes.
-* Package versions: `uef-conformance` (PyPI) and `@uef/sdk` (npm) share the same version number.
+* Package versions: `uef-conformance` (PyPI) and `uef-sdk` (npm) share the same version number.

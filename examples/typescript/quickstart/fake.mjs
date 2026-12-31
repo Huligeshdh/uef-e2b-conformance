@@ -4,7 +4,7 @@
 //   cd sdks/typescript && npm install && npm run build && cd ../..
 //   node examples/typescript/quickstart/fake.mjs
 //
-// In your own project the import is:  import { UEF } from "@uef/sdk";
+// In your own project the import is:  import { UEF } from "uef-sdk";
 import { UEF } from "../../../sdks/typescript/dist/index.js";
 
 const uef = new UEF({ fake: "enforced" });

@@ -49,7 +49,7 @@ Not planned: a dashboard, a hosted service, a policy language, a universal sandb
 > uef-conformance run --fake enforced
 > ```
 >
-> Python: `from uef import UEF`. TypeScript: `npm install @uef/sdk`.
+> Python: `from uef import UEF`. TypeScript: `npm install uef-sdk`.
 >
 > What it does not prove: that a sandbox is secure, that no bypass exists, or anything about the
 > hypervisor/kernel boundary. It tests E2B only.

@@ -5,7 +5,7 @@ the JSON report. **You need the Python engine installed** (`pip install uef-conf
 Node.js ≥ 20.
 
 ```bash
-npm install @uef/sdk
+npm install uef-sdk
 ```
 
 From this repository (before the package is published):
@@ -17,7 +17,7 @@ cd sdks/typescript && npm install && npm run build
 ## Fake mode (no API key)
 
 ```ts
-import { UEF } from "@uef/sdk";
+import { UEF } from "uef-sdk";
 
 const uef = new UEF({ fake: "enforced" });
 const report = await uef.run({ contracts: ["C01", "C03"] });

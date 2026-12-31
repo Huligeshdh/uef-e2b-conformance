@@ -6,7 +6,7 @@
 | --- | --- |
 | GitHub release | only `v0.1.2` (published 2026-12-31); no `v0.2.0` tag or release yet |
 | PyPI `uef-conformance` | **not published** (404) |
-| npm `@uef/sdk` | **not published** (404) |
+| npm `uef-sdk` | **not published** (404) |
 | Repo description / homepage / topics | empty |
 | GitHub Discussions | off |
 | Stars / forks | 0 / 0 |
@@ -14,7 +14,7 @@
 | CI on `main` | green (Python 3.11/3.12, Node 20/22, cross-SDK, build) |
 
 **Rule for everything below:** the public launch starts only after `v0.2.0` is tagged and both
-packages are published, because every post says `pip install uef-conformance` / `npm install @uef/sdk`.
+packages are published, because every post says `pip install uef-conformance` / `npm install uef-sdk`.
 
 ## Positioning (one sentence)
 

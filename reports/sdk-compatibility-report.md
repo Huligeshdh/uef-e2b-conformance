@@ -6,7 +6,7 @@ Date: 2026-12-31 · Commit base: `71c5671` (v0.1.2) + the adoption work in this 
 
 * **Python SDK** (`from uef import UEF`, package `src/uef/`) calls the engine in-process
   (`uef_conformance.runner.run`).
-* **TypeScript SDK** (`@uef/sdk`, `sdks/typescript/`) runs `python -m uef_conformance.cli run … --json <tmp>`
+* **TypeScript SDK** (`uef-sdk`, `sdks/typescript/`) runs `python -m uef_conformance.cli run … --json <tmp>`
   and parses the report. It has **no contract logic of its own**.
 
 One engine → the same configuration cannot give two different verdicts. The tests below check that.

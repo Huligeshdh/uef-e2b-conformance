@@ -24,7 +24,7 @@ treated as enforcement. Fake mode needs no API key:
     pip install uef-conformance
     uef-conformance run --fake enforced
 
-Python SDK: `from uef import UEF` — TypeScript SDK: `@uef/sdk`.
+Python SDK: `from uef import UEF` — TypeScript SDK: `uef-sdk`.
 
 Limits, honestly: E2B only, six contracts, it does not test the hypervisor/kernel boundary and it
 does not prove a sandbox is secure.

@@ -1,5 +1,5 @@
 {
-  "name": "@uef/sdk",
+  "name": "uef-sdk",
   "version": "0.2.0",
   "description": "UEF ??? E2B sandbox security conformance: TypeScript/JavaScript SDK.",
   "license": "Apache-2.0",

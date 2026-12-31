@@ -74,7 +74,7 @@ SDKs is **not** claimed (no credentials in the build environment).
 | Package | Registry | Name | Status | Version |
 | --- | --- | --- | --- | --- |
 | Python distribution (CLI + SDK) | PyPI | `uef-conformance` | available (404 on 2026-12-31) | 0.2.0 |
-| TypeScript SDK | npm | `@uef/sdk` | available (404 on 2026-12-31) | 0.2.0 |
+| TypeScript SDK | npm | `uef-sdk` | available (404 on 2026-12-31) | 0.2.0 |
 
 GitHub About description:
 `Open-source E2B sandbox security-conformance tests with positive controls and JSON reports.`

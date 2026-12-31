@@ -8,7 +8,7 @@ Updated: 2026-12-31. Base: `71c5671` (v0.1.2).
 | 2 — Developer onboarding (README) | **VERIFIED** | README rewritten: problem, contracts, verdicts, 3 install paths, quickstarts, example output, troubleshooting |
 | 3 — Shared architecture | **VERIFIED** | `docs/ARCHITECTURE.md`, `docs/CONTRACT_COMPATIBILITY.md`, `schemas/contracts.json`, `schemas/verdicts.json`, `scripts/export_schemas.py` |
 | 4 — Python SDK | **VERIFIED** | `src/uef/` (`from uef import UEF`), async + sync, typed results, errors; 12 tests; wheel install verified |
-| 5 — TypeScript SDK | **VERIFIED** | `sdks/typescript/` (`@uef/sdk`), 12 tests, `npm pack` + clean install verified |
+| 5 — TypeScript SDK | **VERIFIED** | `sdks/typescript/` (`uef-sdk`), 12 tests, `npm pack` + clean install verified |
 | 6 — Cross-SDK conformance | **VERIFIED** (fake mode) | 8 fixtures + malformed report; `reports/sdk-compatibility-report.md`; real-E2B parity NOT claimed |
 | 7 — CLI, CI/CD | **VERIFIED** (files) | `.github/workflows/ci.yml` (python 3.11/3.12, node 20/22, cross-sdk, build), `live-e2b.yml` (manual), `codeql.yml`; `examples/github-actions/` — not executed on GitHub |
 | 8 — Examples | **VERIFIED** | `examples/cli`, `examples/python`, `examples/typescript`, `examples/github-actions`; fake-mode examples executed |
@@ -44,7 +44,7 @@ python3 scripts/export_schemas.py          -> schemas in sync
 ## Owner approval required
 
 * Push the branch to GitHub (no push was made).
-* Publish to PyPI (`uef-conformance`) and npm (`@uef/sdk`).
+* Publish to PyPI (`uef-conformance`) and npm (`uef-sdk`).
 * Create the release notes / tag for the next version.
 * Delete the two Cloudflare echo Workers (`uef-echo-a`, `uef-echo-b`).
 * Run one live E2B check through each SDK to record real-E2B parity.

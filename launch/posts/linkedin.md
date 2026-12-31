@@ -12,7 +12,7 @@
 > sandbox, and returns one of four verdicts: ENFORCED, WEAKER, UNSUPPORTED or INCONCLUSIVE. A
 > timeout is never counted as enforcement.
 >
-> It comes as a CLI, a Python SDK (`from uef import UEF`) and a TypeScript SDK (`@uef/sdk`) over
+> It comes as a CLI, a Python SDK (`from uef import UEF`) and a TypeScript SDK (`uef-sdk`) over
 > one contract engine, with JSON reports and GitHub Actions examples.
 >
 > All six contracts returned ENFORCED against real E2B sandboxes on 2026-12-31.

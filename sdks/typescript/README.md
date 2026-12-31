@@ -1,4 +1,4 @@
-# @uef/sdk — UEF TypeScript/JavaScript SDK
+# uef-sdk — UEF TypeScript/JavaScript SDK
 
 Typed client for **UEF — E2B sandbox security conformance**.
 
@@ -14,13 +14,13 @@ Python and TypeScript cannot disagree about a verdict.
 ## Install
 
 ```bash
-npm install @uef/sdk
+npm install uef-sdk
 ```
 
 ## Quickstart (fake mode, no API key)
 
 ```ts
-import { UEF } from "@uef/sdk";
+import { UEF } from "uef-sdk";
 
 const uef = new UEF({ fake: "enforced" });
 const report = await uef.run({ contracts: ["C01", "C02"] });
@@ -31,7 +31,7 @@ console.log(report.results.length);   // 2
 ## Real E2B run
 
 ```ts
-import { UEF } from "@uef/sdk";
+import { UEF } from "uef-sdk";
 
 const uef = new UEF({ apiKey: process.env.E2B_API_KEY });
 const report = await uef.run({

@@ -18,4 +18,4 @@ node examples/typescript/quickstart/real_e2b.mjs
 ```
 
 The examples import the built SDK by relative path; in your own project use
-`import { UEF } from "@uef/sdk"`.
+`import { UEF } from "uef-sdk"`.

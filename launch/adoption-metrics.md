@@ -19,7 +19,7 @@ Sources: GitHub API (stars, forks, issues), PyPI (pypistats.org), npm (api.npmjs
 | Open pull requests | 5 (Dependabot) | GitHub API |
 | Unique external contributors | 0 | GitHub API |
 | PyPI `uef-conformance` downloads (last week) | not published | pypi.org 404 |
-| npm `@uef/sdk` downloads (last week) | not published | registry 404 |
+| npm `uef-sdk` downloads (last week) | not published | registry 404 |
 | External CI integrations | 0 | unknown |
 | Independent test reports | 0 | unknown |
 | Bug reports | 0 | unknown |

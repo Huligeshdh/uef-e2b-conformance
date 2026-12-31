@@ -15,7 +15,7 @@ import urllib.request
 
 REPO = "Huligeshdh/uef-e2b-conformance"
 PYPI = "uef-conformance"
-NPM = "@uef/sdk"
+NPM = "uef-sdk"
 UA = {"User-Agent": "uef-adoption-report/1.0"}
 
 

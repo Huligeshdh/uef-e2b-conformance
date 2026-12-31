@@ -54,7 +54,7 @@ uef-conformance run --fake enforced</pre>
 <pre>uef-conformance run --contracts C01,C02,C03,C04,C06 --json live-report.json</pre>
 <pre>from uef import UEF
 report = await UEF(api_key="...").run(["C01", "C02"])</pre>
-<pre>import { UEF } from "@uef/sdk";
+<pre>import { UEF } from "uef-sdk";
 const report = await new UEF({ apiKey: process.env.E2B_API_KEY }).run();</pre>
 
   <h2>What it does not prove</h2>

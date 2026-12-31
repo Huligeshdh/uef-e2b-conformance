@@ -7,7 +7,7 @@ contributors · 5 external CI integrations.**
 
 | Day | Action | Output |
 | --- | --- | --- |
-| 1 | Owner: tag `v0.2.0`, create the release, publish `uef-conformance` to PyPI and `@uef/sdk` to npm | working `pip install` / `npm install` |
+| 1 | Owner: tag `v0.2.0`, create the release, publish `uef-conformance` to PyPI and `uef-sdk` to npm | working `pip install` / `npm install` |
 | 1 | Owner: set repo description, topics, enable Discussions, add the README badges | discoverable repo |
 | 2 | Post the feedback request in the E2B community | first feedback |
 | 3 | Verify the install line from a clean machine (venv + npm) and record it | screenshot / transcript |
