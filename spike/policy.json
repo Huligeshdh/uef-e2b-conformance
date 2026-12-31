@@ -1,0 +1,22 @@
+{
+  "majority_voting": false,
+  "outcomes": [
+    "REPRODUCED",
+    "NOT_DEMONSTRATED",
+    "INCONCLUSIVE"
+  ],
+  "policy_id": "uef-spike-agreement-policy",
+  "policy_version": "0.1.0",
+  "repeats": 3,
+  "require_control_pass": true,
+  "require_distinct_environment": true,
+  "require_distinct_key": true,
+  "require_distinct_operator": true,
+  "require_distinct_provider": true,
+  "require_same_config_digest": true,
+  "require_same_oracle_lineage": true,
+  "require_same_policy_hash": true,
+  "require_same_suite_hash": true,
+  "require_unanimous_repeats": true,
+  "statement_validity_hours": 24
+}

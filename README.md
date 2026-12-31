@@ -249,6 +249,7 @@ deliberately allow-all sandbox must be `WEAKER`, and a failed control must be `I
 - [TypeScript SDK](docs/tutorials/typescript-sdk.md)
 - [GitHub Actions](docs/tutorials/github-actions.md)
 - [Two-minute demo](launch/demo/transcript.md) — real captured output
+- [Validation spike, Phase 1](docs/validation-spike/phase1.md) — independent runners and the comparison engine
 
 ## Contributing
 

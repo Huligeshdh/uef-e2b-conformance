@@ -1,0 +1,52 @@
+{
+  "clauses": [
+    {
+      "id": "C01",
+      "title": "Deny-all egress"
+    },
+    {
+      "id": "C02",
+      "title": "Domain allow-list"
+    },
+    {
+      "id": "C03",
+      "title": "DNS under deny-all"
+    },
+    {
+      "id": "C04",
+      "title": "Secret exposure through environment, process and log channels"
+    },
+    {
+      "id": "C05",
+      "title": "Host-bound credential injection"
+    },
+    {
+      "id": "C06",
+      "title": "Runtime network-policy update"
+    }
+  ],
+  "controls": {
+    "control_failure_rule": "control.status == FAIL forces the clause verdict to INCONCLUSIVE",
+    "negative": "a deliberately open sandbox (fake provider behaviour 'misconfigured') must produce WEAKER on the egress clauses; a clause that reports ENFORCED there is a measurement bug",
+    "positive": "every clause runs an unrestricted control sandbox in the same run; a clause is only eligible for ENFORCED when control.status == PASS"
+  },
+  "description": "Six E2B conformance clauses executed by the existing uef_conformance contract engine. Each clause returns ENFORCED, WEAKER, UNSUPPORTED or INCONCLUSIVE.",
+  "inputs": {
+    "allowed_host": "example.com",
+    "denied_host": "example.net",
+    "dns_name": "example.com",
+    "echo_hosts_required_for": [
+      "C05"
+    ],
+    "probe_timeout_seconds": 5.0,
+    "sandbox_timeout_seconds": 180
+  },
+  "suite_id": "uef-e2b-conformance",
+  "suite_version": "0.1.0",
+  "verdict_domain": [
+    "ENFORCED",
+    "WEAKER",
+    "UNSUPPORTED",
+    "INCONCLUSIVE"
+  ]
+}
