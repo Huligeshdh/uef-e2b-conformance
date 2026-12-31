@@ -1,7 +1,7 @@
 {
   "name": "@uef/sdk",
   "version": "0.2.0",
-  "description": "UEF — E2B sandbox security conformance: TypeScript/JavaScript SDK.",
+  "description": "UEF ??? E2B sandbox security conformance: TypeScript/JavaScript SDK.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -21,7 +21,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "node --test test/",
+    "test": "node --test",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
@@ -37,3 +37,4 @@
     "typescript": "^5.6.0"
   }
 }
+
