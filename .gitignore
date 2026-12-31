@@ -10,3 +10,5 @@ sdks/typescript/dist/
 *.tgz
 dist/
 build/
+live-report.json
+c05-live-report.json
